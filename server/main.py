@@ -67,7 +67,18 @@ async def get_artifact(request: Request) -> Response:
     return FileResponse(str(file_path), filename=file_path.name)
 
 
+def main():
+    """Main entry point for stdio transport."""
+    mcp.run()
+
+
 if __name__ == "__main__":  # pragma: no cover
-    port = int(os.getenv("PORT", "9000"))
-    # Start the server with HTTP transport (modern replacement for SSE)
-    mcp.run(transport="streamable-http", host="0.0.0.0", port=port)
+    import sys
+    # Check if we should use stdio or http
+    if len(sys.argv) > 1 and sys.argv[1] == "--http":
+        port = int(os.getenv("PORT", "9000"))
+        # Start the server with HTTP transport (modern replacement for SSE)
+        mcp.run(transport="streamable-http", host="0.0.0.0", port=port)
+    else:
+        # Default to stdio for MCP compatibility
+        mcp.run()

@@ -4,7 +4,7 @@ import mimetypes
 import os
 from datetime import datetime
 from pathlib import Path
-from typing import TypedDict
+from typing_extensions import TypedDict
 
 import aiofiles
 from fastmcp import Context, FastMCP

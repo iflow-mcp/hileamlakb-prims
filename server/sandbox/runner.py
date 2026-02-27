@@ -4,7 +4,7 @@ import asyncio
 import mimetypes
 import shutil
 import textwrap
-from typing import TypedDict
+from typing_extensions import TypedDict
 
 from server.config import TIMEOUT_SECONDS, TMP_DIR
 from server.sandbox.downloader import download_files
